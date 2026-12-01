@@ -1,17 +1,17 @@
 ifeq ($(MODE), prod)
     DOCKER_REPO ?= marbleclimate/marble-jupyter-image
-    TAG ?= v1.2.0
+    TAG ?= v1.3.0
     IMAGE_TAG := $(DOCKER_REPO):$(TAG)
     DEPLOY_IMAGE_TAG := $(DOCKER_REPO):$(TAG)
     CONTAINER_NAME := marblecontatiner
 else ifeq ($(MODE), minimal)
 	# Minimal notebook. For testing with a reference.
-    IMAGE_TAG := quay.io/jupyter/minimal-notebook:python-3.11
+    IMAGE_TAG := quay.io/jupyter/minimal-notebook:python-3.13
     CONTAINER_NAME := testminimal
 else
 	# for local tests
     IMAGE_TAG := testmarble
-    CONTAINER_NAME := testmarblecontatiner
+    CONTAINER_NAME := testmarblecontainer
 endif
 
 
